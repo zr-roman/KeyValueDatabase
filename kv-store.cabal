@@ -1,0 +1,48 @@
+cabal-version:      3.4
+name:               kv-store
+version:            0.1.0.0
+synopsis:           Key-value база данных в духе Redis
+build-type:         Simple
+extra-doc-files:    README.md
+
+common shared
+    default-language:   GHC2021
+    default-extensions: OverloadedStrings
+    ghc-options:        -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+    build-depends:
+        base       >=4.17 && <5,
+        bytestring >=0.11 && <0.13
+
+library
+    import:          shared
+    hs-source-dirs:  src
+    exposed-modules:
+        KV.Command
+        KV.Engine
+        KV.Repl
+        KV.Types
+    build-depends:   containers >=0.6 && <0.9
+
+executable kv
+    import:         shared
+    hs-source-dirs: app
+    main-is:        Main.hs
+    build-depends:  kv-store
+
+test-suite spec
+    import:             shared
+    type:               exitcode-stdio-1.0
+    hs-source-dirs:     test
+    main-is:            Spec.hs
+    other-modules:
+        KV.CommandSpec
+        KV.EngineSpec
+        KV.Gen
+        KV.ReplSpec
+    build-depends:
+        containers,
+        hedgehog,
+        hspec,
+        hspec-hedgehog,
+        kv-store,
+        text
