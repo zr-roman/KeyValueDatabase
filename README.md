@@ -1,11 +1,13 @@
 # kv-store
 
-Key-value база данных на Haskell в духе Redis.
-Сейчас готов этап 1: чистое ядро и консоль. Данные живут только в памяти.
+**English** | [Русский](README.ru.md)
 
-## Запуск
+A Redis-like key-value database written in Haskell.
+Stage 1 is complete: a pure core and a console. Data is kept in memory only.
 
-Нужны GHC 9.4 или новее и cabal, их ставит [GHCup](https://www.haskell.org/ghcup/).
+## Getting started
+
+You need GHC 9.4 or newer and cabal, both of which can be installed with [GHCup](https://www.haskell.org/ghcup/).
 
 ```
 cabal update
@@ -13,9 +15,9 @@ cabal run kv
 cabal test
 ```
 
-Если в консоли Windows вместо русских букв видны лишние символы, сначала выполните `chcp 65001`.
+If the Windows console shows garbled characters instead of Cyrillic letters, run `chcp 65001` first.
 
-## Пример
+## Example
 
 ```
 kv> SET name "hello world"
@@ -30,13 +32,13 @@ kv> GET name
 (nil)
 ```
 
-Команды: `GET`, `SET`, `DEL`, `EXISTS`, `INCR`. Выход: `exit`, `quit` или конец ввода.
+Commands: `GET`, `SET`, `DEL`, `EXISTS`, `INCR`. To leave, type `exit` or `quit`, or send end of input.
 
-## Модули
+## Modules
 
-| Модуль | Что делает |
+| Module | Purpose |
 |---|---|
-| `KV.Types` | команды, ответы, ошибки |
-| `KV.Command` | аргументы → команда |
-| `KV.Engine` | чистая функция `apply :: Command -> DB -> (DB, Reply)` |
-| `KV.Repl` | консоль: разбор строки и вывод ответа |
+| `KV.Types` | commands, replies, errors |
+| `KV.Command` | arguments → command |
+| `KV.Engine` | the pure function `apply :: Command -> DB -> (DB, Reply)` |
+| `KV.Repl` | console: parses a line and prints the reply |

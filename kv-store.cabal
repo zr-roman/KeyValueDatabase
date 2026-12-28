@@ -3,7 +3,9 @@ name:               kv-store
 version:            0.1.0.0
 synopsis:           Key-value база данных в духе Redis
 build-type:         Simple
-extra-doc-files:    README.md
+extra-doc-files:
+    README.md
+    README.ru.md
 
 common shared
     default-language:   GHC2021
